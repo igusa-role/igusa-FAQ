@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>이그사 FAQ — 자주 묻는 질문</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --purple: #534AB7;
+    --purple-light: #EEEDFE;
+    --purple-mid: #AFA9EC;
+    --teal: #1D9E75;
+    --teal-light: #E1F5EE;
+    --coral: #D85A30;
+    --coral-light: #FAECE7;
+    --blue: #378ADD;
+    --blue-light: #E6F1FB;
+    --amber: #BA7517;
+    --amber-light: #FAEEDA;
+    --gray: #888780;
+    --gray-light: #F1EFE8;
+    --text-primary: #1a1a1a;
+    --text-secondary: #6b6b6b;
+    --text-muted: #9a9a9a;
+    --bg: #ffffff;
+    --bg-surface: #f8f8f6;
+    --border: rgba(0,0,0,0.08);
+    --border-md: rgba(0,0,0,0.13);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+  }
+
+  body {
+    font-family: 'Noto Sans KR', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.6;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Layout ── */
+  .page { max-width: 780px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+
+  /* ── Hero ── */
+  .hero { margin-bottom: 2rem; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 500; letter-spacing: .08em;
+    color: var(--purple); text-transform: uppercase; margin-bottom: .75rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block; width: 20px; height: 2px;
+    background: var(--purple); border-radius: 2px;
+  }
+  .hero-title {
+    font-size: 28px; font-weight: 700; color: var(--text-primary);
+    line-height: 1.25; margin-bottom: .5rem;
+  }
+  .hero-title span { color: var(--purple); }
+  .hero-sub { font-size: 14px; color: var(--text-secondary); line-height: 1.65; }
+
+  /* ── Stats ── */
+  .stats { display: flex; gap: 12px; margin: 1.5rem 0 2rem; flex-wrap: wrap; }
+  .stat {
+    background: var(--bg-surface); border-radius: var(--radius-sm);
+    padding: .6rem 1rem; flex: 1; min-width: 100px;
+  }
+  .stat-label { font-size: 11px; color: var(--text-muted); margin-bottom: 2px; }
+  .stat-val { font-size: 18px; font-weight: 700; color: var(--text-primary); }
+
+  /* ── Search ── */
+  .search-wrap { position: relative; margin-bottom: 1.25rem; }
+  .search-wrap .ti {
+    position: absolute; left: 14px; top: 50%;
+    transform: translateY(-50%); font-size: 16px;
+    color: var(--text-muted); pointer-events: none;
+  }
+  #searchInput {
+    width: 100%; padding: 11px 14px 11px 42px;
+    font-size: 14px; font-family: inherit;
+    border: 1.5px solid var(--border-md);
+    border-radius: var(--radius-md);
+    background: var(--bg); color: var(--text-primary);
+    transition: border-color .15s;
+    outline: none;
+  }
+  #searchInput:focus { border-color: var(--purple); }
+  #searchInput::placeholder { color: var(--text-muted); }
+
+  /* ── Tabs ── */
+  .tab-row {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-bottom: 2rem;
+  }
+  .tab {
+    font-size: 13px; font-family: inherit; font-weight: 500;
+    padding: 6px 14px; border-radius: 20px;
+    border: 1.5px solid var(--border-md);
+    background: transparent; color: var(--text-secondary);
+    cursor: pointer; transition: all .15s; white-space: nowrap;
+  }
+  .tab .cnt { font-size: 11px; opacity: .65; margin-left: 3px; }
+  .tab.active, .tab:hover {
+    background: var(--purple); color: #fff;
+    border-color: var(--purple);
+  }
+
+  /* ── Section ── */
+  .section { margin-bottom: 2.5rem; }
+  .sec-header {
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 1rem; padding-bottom: .6rem;
+    border-bottom: 1.5px solid var(--border);
+  }
+  .sec-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .sec-title { font-size: 13px; font-weight: 500; color: var(--text-secondary); }
+  .sec-count {
+    margin-left: auto; font-size: 11px; color: var(--text-muted);
+    background: var(--bg-surface); padding: 2px 8px;
+    border-radius: 10px;
+  }
+
+  /* ── FAQ Item ── */
+  .faq-item {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    margin-bottom: 8px; overflow: hidden;
+    background: var(--bg);
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .faq-item:hover { border-color: var(--border-md); }
+  .faq-item.is-open { border-color: var(--purple-mid); }
+
+  .faq-q {
+    width: 100%; text-align: left;
+    padding: 15px 18px; display: flex;
+    justify-content: space-between; align-items: flex-start; gap: 12px;
+    background: transparent; border: none; cursor: pointer;
+    font-size: 14px; font-weight: 500; font-family: inherit;
+    color: var(--text-primary); line-height: 1.45;
+  }
+  .faq-q:hover { background: var(--bg-surface); }
+  .faq-q .q-left { display: flex; align-items: flex-start; gap: 10px; flex: 1; }
+  .faq-q .q-num {
+    font-size: 11px; font-weight: 700; color: var(--purple);
+    background: var(--purple-light); padding: 2px 7px;
+    border-radius: 4px; flex-shrink: 0; margin-top: 2px;
+  }
+  .faq-q .arrow {
+    font-size: 16px; color: var(--text-muted);
+    flex-shrink: 0; transition: transform .2s; margin-top: 1px;
+  }
+  .faq-item.is-open .arrow { transform: rotate(180deg); }
+
+  .faq-a {
+    display: none; padding: 0 18px 16px 18px;
+    font-size: 13px; color: var(--text-secondary);
+    line-height: 1.75;
+    border-top: 1px solid var(--border);
+  }
+  .faq-a.open { display: block; }
+  .faq-a-inner { padding-top: 14px; }
+
+  .faq-a ul { margin: 8px 0 0 1.1rem; }
+  .faq-a ul li { margin-bottom: 5px; }
+  .faq-a strong { font-weight: 500; color: var(--text-primary); }
+
+  .chip {
+    display: inline-block;
+    background: var(--bg-surface); border-radius: 5px;
+    padding: 1px 8px; font-size: 12px; font-weight: 500;
+    color: var(--text-primary); border: 1px solid var(--border-md);
+  }
+
+  /* ── Badges ── */
+  .badge {
+    display: inline-flex; align-items: center; gap: 3px;
+    font-size: 10px; font-weight: 700; padding: 2px 7px;
+    border-radius: 10px; vertical-align: middle; margin-left: 6px;
+    letter-spacing: .02em; white-space: nowrap;
+  }
+  .badge-hot { background: var(--coral-light); color: var(--coral); }
+
+  /* ── Notice box ── */
+  .notice {
+    background: var(--purple-light);
+    border: 1px solid var(--purple-mid);
+    border-radius: var(--radius-md);
+    padding: 14px 18px; margin-bottom: 2rem;
+    font-size: 13px; color: #3C3489;
+    display: flex; gap: 10px; align-items: flex-start;
+    line-height: 1.6;
+  }
+  .notice .ti { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── No result ── */
+  .no-result {
+    text-align: center; padding: 3rem 1rem;
+    color: var(--text-muted); font-size: 13px; line-height: 1.8;
+  }
+  .no-result .ti { font-size: 28px; display: block; margin-bottom: 10px; }
+
+  /* ── Footer ── */
+  .faq-footer {
+    margin-top: 3rem; padding: 1.5rem;
+    background: var(--bg-surface); border-radius: var(--radius-lg);
+    text-align: center; font-size: 13px; color: var(--text-secondary);
+    line-height: 1.7;
+  }
+  .faq-footer a { color: var(--purple); text-decoration: none; font-weight: 500; }
+  .faq-footer a:hover { text-decoration: underline; }
+
+  /* ── Responsive ── */
+  @media (max-width: 600px) {
+    .page { padding: 2rem 1rem 3rem; }
+    .hero-title { font-size: 22px; }
+    .stats { gap: 8px; }
+    .stat { min-width: 80px; padding: .5rem .75rem; }
+    .stat-val { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-eyebrow">이그사 카페 공식 안내</div>
+    <h1 class="hero-title">자주 묻는 질문 <span>FAQ</span></h1>
+    <p class="hero-sub">120건 이상의 실제 문의를 분석해 만든 답변입니다.<br>원하는 내용을 검색하거나 카테고리를 선택하세요.</p>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat"><div class="stat-label">총 Q&amp;A</div><div class="stat-val">29개</div></div>
+    <div class="stat"><div class="stat-label">카테고리</div><div class="stat-val">5개</div></div>
+    <div class="stat"><div class="stat-label">분석 문의</div><div class="stat-val">120건+</div></div>
+    <div class="stat"><div class="stat-label">업데이트</div><div class="stat-val" id="updateDate">—</div></div>
+  </div>
+
+  <!-- Notice -->
+  <div class="notice">
+    <i class="ti ti-info-circle"></i>
+    <span>여기에 없는 내용은 카페 문의 게시판에 <strong>비밀 댓글(자물쇠 체크)</strong>로 남겨주세요. 계좌번호·전화번호 등 개인정보는 반드시 비밀 댓글로만 작성해주세요.</span>
+  </div>
+
+  <!-- Search -->
+  <div class="search-wrap">
+    <i class="ti ti-search"></i>
+    <input id="searchInput" type="text" placeholder="궁금한 내용을 입력하세요 (예: 수강 신청, 환불, 메디방, 커리큘럼)">
+  </div>
+
+  <!-- Tabs -->
+  <div class="tab-row" id="tabRow">
+    <button class="tab active" data-cat="all">전체 <span class="cnt">29</span></button>
+    <button class="tab" data-cat="apply">수강 신청 <span class="cnt">8</span></button>
+    <button class="tab" data-cat="schedule">강의 일정 <span class="cnt">6</span></button>
+    <button class="tab" data-cat="confirm">입금·안내 확인 <span class="cnt">6</span></button>
+    <button class="tab" data-cat="curriculum">커리큘럼 <span class="cnt">5</span></button>
+    <button class="tab" data-cat="payment">결제·환불 <span class="cnt">4</span></button>
+  </div>
+
+  <!-- FAQ List -->
+  <div id="faqList"></div>
+
+  <!-- Footer -->
+  <div class="faq-footer">
+    <strong>이 FAQ에서 답을 못 찾으셨나요?</strong><br>
+    <a href="https://cafe.naver.com/drawemoticon" target="_blank" rel="noopener">이그사 네이버 카페</a>의 문의 게시판에 비밀 댓글로 남겨주시면 빠르게 안내해드립니다.<br>
+    <span style="font-size:12px; color: #9a9a9a; margin-top:6px; display:block;">환불·입금 문의 시 반드시 비밀 댓글(자물쇠)로 작성해주세요.</span>
+  </div>
+
+</div>
+
+<script>
+const faqs = [
+  { cat:'apply', q:'수강 신청은 어디서 하나요?', hot:true,
+    a:`수강 신청은 <strong>이그사 네이버 카페(cafe.naver.com/drawemoticon)</strong> 내 강의 모집 공지 게시글에서 신청 폼 링크를 통해 진행됩니다.<br><br>
+    순서는 다음과 같아요.<br>
+    <ul>
+      <li>카페 <strong>공지 게시판</strong>에서 모집 공지 확인</li>
+      <li>공지 내 <strong>구글폼(신청 폼)</strong> 링크 클릭 후 작성</li>
+      <li>안내된 입금 계좌로 수강료 입금</li>
+      <li>확정 안내 메일 또는 카카오톡 수신 (1~2 영업일 내)</li>
+    </ul>` },
+
+  { cat:'apply', q:'처음 가입했는데 뭐부터 시작해야 하나요?', hot:true,
+    a:`유튜브나 검색으로 처음 오신 분들이 가장 많이 하시는 질문이에요.<br><br>
+    <strong>추천 시작 순서</strong><br>
+    <ul>
+      <li>카페 공지 게시판에서 현재 모집 중인 강의 확인</li>
+      <li>그림을 처음 배우신다면 → <span class="chip">드로잉 정규반</span>(메디방 또는 프로크리에이트) 먼저</li>
+      <li>그림은 어느 정도 되신다면 → <span class="chip">미리캔버스 기여자 수익화반</span> 바로 수강 가능</li>
+      <li>궁금한 점은 이 게시판 비밀 댓글로 문의</li>
+    </ul>` },
+
+  { cat:'apply', q:'강의 신청 폼을 못 찾겠어요.',
+    a:`신청 폼은 각 강의의 <strong>모집 공지 게시글 본문 안</strong>에 포함되어 있습니다. 카페 메인의 공지 게시판이나 수강 신청 게시판을 확인해보세요.<br><br>
+    모집 기간이 지났다면 폼이 닫혀 있을 수 있어요. 다음 모집 일정은 공지 게시판에서 확인하거나 이 게시판에 문의해주세요.` },
+
+  { cat:'apply', q:'해외에 살고 있어도 수강할 수 있나요?',
+    a:`네, 모든 강의는 <strong>온라인(줌·VOD)</strong>으로 진행되므로 해외 거주자도 수강 가능합니다.<br><br>
+    수강료 입금은 국내 계좌 이체가 기본이라, 한국 계좌가 없으신 경우 사전에 이 게시판 비밀 댓글로 문의해 별도 안내를 받으세요.` },
+
+  { cat:'apply', q:'직장인·육아맘도 들을 수 있나요? 실시간 참여가 어려울 것 같아요.',
+    a:`대부분의 강의는 <strong>줌 실시간 + VOD 녹화본 제공</strong> 방식으로 운영됩니다.<br><br>
+    실시간 참여가 어렵더라도 VOD로 나중에 수강할 수 있으니 걱정 마세요. VOD 제공 여부와 기간은 강의마다 다를 수 있으니 신청 전 해당 모집 공지를 꼭 확인해주세요.` },
+
+  { cat:'apply', q:'완전 초보인데 수강이 가능한가요?',
+    a:`네, 각 강의는 입문자를 기준으로 설계되어 있어 그림을 전혀 그려보지 않으셨어도 시작할 수 있습니다.<br><br>
+    드로잉 경험이 없으시다면 <span class="chip">메디방페인트 입문반</span> 또는 <span class="chip">프로크리에이트 입문반</span>부터 시작하시길 권장합니다.` },
+
+  { cat:'apply', q:'중간에 빠진 기수도 나중에 재수강할 수 있나요?',
+    a:`기수별로 모집이 열리면 재수강 신청이 가능합니다. 이전 기수 수료자도 재수강 신청 가능하며, 일부 강의는 재수강 할인이 적용되기도 합니다.<br><br>
+    다음 모집 시점은 카페 공지를 주기적으로 확인하시거나 이 게시판에 문의해주세요.` },
+
+  { cat:'apply', q:'핸드폰이나 갤럭시탭으로도 수강할 수 있나요?',
+    a:`강의 수강 자체는 어떤 기기로도 가능합니다. 다만 실습 작업 환경은 강의마다 달라요.<br><br>
+    <ul>
+      <li><span class="chip">메디방페인트</span> → 갤럭시탭·안드로이드 기기 사용 가능</li>
+      <li><span class="chip">프로크리에이트</span> → 아이패드 전용 앱</li>
+      <li><span class="chip">미리캔버스 기여자</span> → PC·태블릿 모두 가능</li>
+    </ul>
+    수강 예정 강의의 권장 기기는 모집 공지에서 확인해주세요.` },
+
+  { cat:'schedule', q:'현재 모집 중인 강의가 있나요?', hot:true,
+    a:`현재 모집 중인 강의는 <strong>카페 공지 게시판</strong>에서 실시간으로 확인할 수 있습니다.<br><br>
+    모집 기간은 강의마다 다르고, 선착순으로 마감되는 경우가 많으니 관심 있는 강의는 공지가 올라오는 즉시 신청하시길 추천합니다.` },
+
+  { cat:'schedule', q:'방금 마감됐는데, 다음 모집은 언제인가요?', hot:true,
+    a:`강의별 다음 모집 일정은 공지 게시판에 올라오며, 보통 한 기수가 끝나고 1~2개월 내 다음 기수 모집이 시작됩니다.<br><br>
+    정확한 일정은 미리 확정되지 않는 경우도 있으니, 이 게시판에 비밀 댓글로 문의하거나 카페 알림을 켜두시면 빠르게 확인할 수 있어요.` },
+
+  { cat:'schedule', q:'미리캔버스 기여자 수익화반 다음 기수는 언제인가요?',
+    a:`미리캔버스 기여자 수익화반은 가장 인기 있는 강의로, 보통 <strong>월 1회</strong> 기수 모집이 진행됩니다.<br><br>
+    정확한 다음 모집 날짜는 카페 공지 게시판을 확인하거나, 이 게시판에 비밀 댓글로 문의해주세요.` },
+
+  { cat:'schedule', q:'메디방페인트 / 프로크리에이트 강의는 언제 열리나요?',
+    a:`드로잉 정규반(메디방·프로크리에이트)은 수요에 따라 비정기적으로 열립니다.<br><br>
+    관심 강의가 있다면 이 게시판에 남겨두시면 모집 시 우선 안내를 받으실 수 있습니다.` },
+
+  { cat:'schedule', q:'챌린지는 정규 강의와 다른 건가요?',
+    a:`네, 구분됩니다.<br><br>
+    <ul>
+      <li><span class="chip">정규반</span> — 처음 배우는 분을 위한 기초 강의 (드로잉, 수익화 개념 등)</li>
+      <li><span class="chip">챌린지</span> — 정규반 수료 후 실전 업로드·수익화를 함께 이어가는 참여형 프로그램. 월별 참가비 + 보증금 구조로 운영</li>
+    </ul>
+    챌린지 참여 조건과 비용은 모집 공지에서 확인해주세요.` },
+
+  { cat:'schedule', q:'강의 계획표는 어디서 볼 수 있나요?',
+    a:`월별 강의 계획표는 카페 <strong>공지 게시판</strong>에 게시됩니다. 보통 월 초에 해당 월의 일정이 공개되니 정기적으로 확인해주세요.` },
+
+  { cat:'confirm', q:'입금했는데 확인이 안 돼요. 어떻게 하나요?', hot:true,
+    a:`입금 후 확정 안내(메일 또는 카카오톡)는 보통 <strong>1~2 영업일 내</strong>에 발송됩니다.<br><br>
+    받지 못하셨다면 아래를 먼저 확인해주세요.
+    <ul>
+      <li>스팸 메일함 또는 프로모션 탭 확인</li>
+      <li>신청 폼에 작성한 이메일 주소가 정확한지 확인</li>
+    </ul>
+    그래도 안 오셨다면 이 게시판에 <strong>비밀 댓글</strong>로 입금자명과 금액을 남겨주세요.` },
+
+  { cat:'confirm', q:'확정 메일을 받았는데 단톡방 링크가 안 왔어요.',
+    a:`단톡방 링크는 확정 메일과 별도로 강의 시작 전 발송되는 경우가 있습니다.<br><br>
+    강의 시작일 하루 전까지 받지 못하셨다면, 이 게시판에 비밀 댓글로 수강자 성함과 강의명을 남겨주세요.` },
+
+  { cat:'confirm', q:'OGQ 챌린지 신청 후 안내 메일을 못 받았어요.',
+    a:`OGQ 챌린지 안내 메일은 신청 확인 후 일괄 발송됩니다.<br><br>
+    스팸함을 먼저 확인하시고, 그래도 없으면 이 게시판 비밀 댓글로 신청 날짜·이름·이메일 주소를 남겨주세요.` },
+
+  { cat:'confirm', q:'VOD 강의 링크(메일)를 못 받았거나 삭제했어요.',
+    a:`VOD 메일이 스팸으로 분류되거나 실수로 삭제된 경우, 이 게시판 비밀 댓글로 수강자 성함·강의명·이메일 주소를 남겨주세요.<br><br>
+    앞으로는 이그사에서 보내는 메일을 <strong>수신 허용(화이트리스트)</strong>에 추가해두시면 안전합니다.` },
+
+  { cat:'confirm', q:'키워드랩 이중 로그인 오류가 떠요.',
+    a:`키워드랩은 한 계정에 한 기기만 로그인이 가능합니다. 다른 기기에서 로그인한 적이 없는데 오류가 난다면, 이 게시판 비밀 댓글로 문의해주시면 확인 후 조치해드립니다.` },
+
+  { cat:'confirm', q:'카페 게시판 글쓰기 권한이 없어요.',
+    a:`카페 게시판별 글쓰기 권한은 <strong>카페 등급</strong>에 따라 다릅니다. 새싹 등급은 일부 게시판 접근이 제한될 수 있어요.<br><br>
+    수강 중인 강의 관련 게시판 접근이 필요하다면, 이 게시판 비밀 댓글로 수강자 성함과 강의명을 남겨주세요.` },
+
+  { cat:'curriculum', q:'강의를 어떤 순서로 들어야 하나요?', hot:true,
+    a:`목표에 따라 다르지만, 가장 많이 선택하는 경로는 아래와 같습니다.<br><br>
+    <strong>미리캔버스 기여자 수익화가 목표라면</strong>
+    <ul>
+      <li>그림 초보 → <span class="chip">메디방/프로크리에이트</span> → <span class="chip">미리캔버스 기여자 수익화반</span></li>
+      <li>그림 가능 → <span class="chip">미리캔버스 기여자 수익화반</span> 바로 시작</li>
+    </ul>
+    <strong>카카오 이모티콘 작가가 목표라면</strong>
+    <ul>
+      <li><span class="chip">드로잉 정규반</span> → <span class="chip">이모티콘 초급반</span> → 중급·심화반 순서</li>
+    </ul>` },
+
+  { cat:'curriculum', q:'미리캔버스 기여자가 되려면 드로잉 강의를 먼저 들어야 하나요?',
+    a:`필수는 아닙니다. 미리캔버스 기여자 수익화반은 그림 실력보다 <strong>플랫폼 활용법과 수익화 전략</strong>을 배우는 과정입니다.<br><br>
+    간단한 요소 제작을 위해 드로잉 기초가 있으면 도움이 되지만, 완전 초보여도 수강 가능합니다.` },
+
+  { cat:'curriculum', q:'메디방과 프로크리에이트 중 어떤 걸 선택해야 하나요?',
+    a:`사용 기기에 따라 결정하시면 됩니다.<br><br>
+    <ul>
+      <li><span class="chip">메디방페인트</span> — 갤럭시탭, PC, 안드로이드 등 다양한 기기 지원. 무료</li>
+      <li><span class="chip">프로크리에이트</span> — 아이패드 전용. 유료 앱(1회 구매)</li>
+    </ul>
+    아이패드를 갖고 계신다면 프로크리에이트, 그 외 기기라면 메디방을 추천합니다.` },
+
+  { cat:'curriculum', q:'이모티콘 초급반에서 모션(움직이는 이모티콘)도 배우나요?',
+    a:`이모티콘 초급·중급반은 주로 <strong>정지 이모티콘 기획과 제작</strong>에 집중합니다.<br><br>
+    모션(움직이는 이모티콘)은 <span class="chip">프로크리에이트 강의</span> 또는 별도 모션 과정에서 다루니, 관심 있으시다면 해당 강의를 확인해보세요.` },
+
+  { cat:'curriculum', q:'지금 미리캔버스 기여자를 시작해도 수익이 날 수 있을까요?',
+    a:`기여자 수가 늘어난 것은 사실이지만, <strong>키워드 전략과 꾸준한 업로드</strong>가 수익을 결정하는 핵심입니다.<br><br>
+    단순히 많이 올리는 것보다 어떤 요소를 어떻게 올리느냐가 중요하고, 수익화반에서 이 전략을 구체적으로 다룹니다. AI 이미지 확산에도 불구하고 고품질 요소 수요는 꾸준히 있습니다.` },
+
+  { cat:'payment', q:'카드 결제도 되나요?', hot:true,
+    a:`기본 결제 방식은 <strong>계좌 이체(현금 입금)</strong>입니다. 카드 결제 가능 여부는 강의마다 다를 수 있으니, 해당 모집 공지를 확인하거나 이 게시판에 비밀 댓글로 문의해주세요.` },
+
+  { cat:'payment', q:'할부 결제가 가능한가요?',
+    a:`카드 결제가 가능한 경우 할부도 가능할 수 있습니다. 수강료 부담이 크신 경우 신청 전 이 게시판에 비밀 댓글로 문의해주세요.` },
+
+  { cat:'payment', q:'환불을 받고 싶어요.', hot:true,
+    a:`환불 요청은 이 게시판 <strong>비밀 댓글(자물쇠 체크)</strong>로 남겨주세요. 공개 댓글에 계좌번호 등 개인정보를 작성하지 않도록 꼭 주의해주세요.<br><br>
+    환불 가능 여부와 기준은 강의 시작 시점에 따라 다를 수 있으니 빠르게 문의해주세요.` },
+
+  { cat:'payment', q:'현금영수증 발급이 되나요?',
+    a:`현금영수증 발급 여부는 강의마다 다를 수 있습니다. 발급이 필요하신 경우 이 게시판 비밀 댓글로 전화번호(또는 사업자번호)와 함께 문의해주세요.` },
+];
+
+const catMeta = {
+  apply:      { label:'수강 신청', color:'#534AB7' },
+  schedule:   { label:'강의 일정', color:'#1D9E75' },
+  confirm:    { label:'입금·안내 확인', color:'#D85A30' },
+  curriculum: { label:'커리큘럼', color:'#378ADD' },
+  payment:    { label:'결제·환불', color:'#BA7517' },
+};
+
+let activeCat = 'all';
+let searchQuery = '';
+
+function render() {
+  const list = document.getElementById('faqList');
+  list.innerHTML = '';
+
+  const cats = activeCat === 'all'
+    ? ['apply','schedule','confirm','curriculum','payment']
+    : [activeCat];
+
+  let globalIdx = 0;
+  let anyResult = false;
+
+  cats.forEach(cat => {
+    const items = faqs.filter(f => {
+      if (f.cat !== cat) return false;
+      if (!searchQuery) return true;
+      return f.q.includes(searchQuery) || f.a.includes(searchQuery);
+    });
+    if (!items.length) return;
+    anyResult = true;
+
+    const sec = document.createElement('div');
+    sec.className = 'section';
+
+    const header = document.createElement('div');
+    header.className = 'sec-header';
+    header.innerHTML = `
+      <div class="sec-dot" style="background:${catMeta[cat].color}"></div>
+      <div class="sec-title">${catMeta[cat].label}</div>
+      <div class="sec-count">${items.length}개</div>`;
+    sec.appendChild(header);
+
+    items.forEach(f => {
+      globalIdx++;
+      const item = document.createElement('div');
+      item.className = 'faq-item';
+
+      const btn = document.createElement('button');
+      btn.className = 'faq-q';
+      btn.setAttribute('aria-expanded', 'false');
+      btn.innerHTML = `
+        <div class="q-left">
+          <span class="q-num">Q${String(globalIdx).padStart(2,'0')}</span>
+          <span>${f.q}${f.hot ? '<span class="badge badge-hot">많이 묻는 질문</span>' : ''}</span>
+        </div>
+        <i class="ti ti-chevron-down arrow"></i>`;
+
+      const ans = document.createElement('div');
+      ans.className = 'faq-a';
+      ans.setAttribute('role', 'region');
+      ans.innerHTML = `<div class="faq-a-inner">${f.a}</div>`;
+
+      btn.addEventListener('click', () => {
+        const isOpen = item.classList.contains('is-open');
+        item.classList.toggle('is-open', !isOpen);
+        ans.classList.toggle('open', !isOpen);
+        btn.setAttribute('aria-expanded', String(!isOpen));
+      });
+
+      item.appendChild(btn);
+      item.appendChild(ans);
+      sec.appendChild(item);
+    });
+
+    list.appendChild(sec);
+  });
+
+  if (!anyResult) {
+    list.innerHTML = `<div class="no-result">
+      <i class="ti ti-search"></i>
+      <strong style="display:block;margin-bottom:6px;color:#6b6b6b;">검색 결과가 없어요</strong>
+      다른 키워드로 검색하거나, 카페 문의 게시판에 직접 남겨주세요.
+    </div>`;
+  }
+}
+
+// Tabs
+document.getElementById('tabRow').addEventListener('click', e => {
+  const tab = e.target.closest('.tab');
+  if (!tab) return;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  tab.classList.add('active');
+  activeCat = tab.dataset.cat;
+  render();
+});
+
+// Search
+document.getElementById('searchInput').addEventListener('input', e => {
+  searchQuery = e.target.value.trim();
+  render();
+});
+
+// Update date
+document.getElementById('updateDate').textContent =
+  new Date().toLocaleDateString('ko-KR', { year:'numeric', month:'short' });
+
+render();
+</script>
+</body>
+</html>
